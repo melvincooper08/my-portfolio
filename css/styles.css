@@ -30,6 +30,9 @@ body {
     letter-spacing: 0.3em;
     color: black;
     margin-bottom: 0.5rem;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 .menu-title span {
@@ -41,14 +44,12 @@ body {
     transition: transform 4s ease;
     position: relative;
     display: inline-block;
-    background: linear-gradient(
-        135deg,
-        black 0%,
-        black 45%,
-        white 50%,
-        black 55%,
-        black 100%
-    );
+    background: linear-gradient(135deg,
+            black 0%,
+            black 45%,
+            white 50%,
+            black 55%,
+            black 100%);
     background-size: 300% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;
@@ -58,9 +59,12 @@ body {
 }
 
 @keyframes letterShimmer {
-    0%, 85% {
+
+    0%,
+    85% {
         background-position: 100% 0;
     }
+
     100% {
         background-position: 0% 0;
     }
@@ -76,13 +80,17 @@ body {
 }
 
 @keyframes marioJump {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-60px);
     }
 }
+
 /*
 .menu-subtitle {
     font-size: clamp(0.9rem, 2vw, 1.2rem);
@@ -117,7 +125,7 @@ body {
 .menu-item:hover {
     transform: translateX(5px);
     background: rgba(255, 255, 255, 0.5);
-    box-shadow: 
+    box-shadow:
         -8px 8px 16px rgba(0, 0, 0, 0.2),
         -4px 4px 8px rgba(0, 0, 0, 0.15),
         4px -4px 12px rgba(255, 255, 255, 0.4),
@@ -182,9 +190,12 @@ body {
 }
 
 @keyframes coinSpin {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: rotateY(0deg);
     }
+
     50% {
         transform: rotateY(180deg);
     }
@@ -218,6 +229,7 @@ body {
     0% {
         transform: scale(1) rotateY(0deg);
     }
+
     100% {
         transform: scale(1.2) rotateY(1080deg);
     }
@@ -323,7 +335,8 @@ body {
     .menu-text {
         font-size: 1.4rem;
     }
-/*
+
+    /*
     .menu-number {
         font-size: 1.2rem;
     }
