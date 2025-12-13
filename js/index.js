@@ -1,160 +1,218 @@
+// ===== Score Counter and Coin Animation =====
 let score = 0;
+let coinClickEnabled = true;
 
-// Function to animate coin
 function animateCoin() {
-    const coin = document.getElementById('coin');
-    const jumpLetter = document.querySelector('.jump-letter');
-    const scoreCounter = document.querySelector('.score-counter');
-    
-    // Get position of the jumping letter
-    const letterRect = jumpLetter.getBoundingClientRect();
-    
-    // Position coin above the letter
-    coin.style.left = letterRect.left + letterRect.width / 2 - 37 + 'px';
-    coin.style.top = letterRect.top - 60 + 'px';
-    coin.style.display = 'block';
-    coin.style.opacity = '1';
-    coin.style.transform = 'scale(1) rotateY(0deg)';
-    
-    // Add spinning class for animation
-    coin.classList.add('spinning');
-    
-    // Get score counter position
-    const scoreRect = scoreCounter.getBoundingClientRect();
-    
-    // After spinning for a bit, fly to score counter
+  if (!coinClickEnabled) return;
+
+  const coin = document.getElementById("coin");
+  const jumpLetter = document.querySelector(".jump-letter");
+  const scoreCounter = document.querySelector(".score-counter");
+
+  // Get position of the jumping letter
+  const letterRect = jumpLetter.getBoundingClientRect();
+
+  // Position coin above the letter
+  coin.style.left = letterRect.left + letterRect.width / 2 - 37 + "px";
+  coin.style.top = letterRect.top - 60 + "px";
+  coin.style.display = "block";
+  coin.style.opacity = "1";
+  coin.style.transform = "scale(1) rotateY(0deg)";
+
+  // Add spinning class for animation
+  coin.classList.add("spinning");
+
+  // Get score counter position
+  const scoreRect = scoreCounter.getBoundingClientRect();
+
+  // After spinning for a bit, fly to score counter
+  setTimeout(() => {
+    coin.classList.remove("spinning");
+    coin.style.left = scoreRect.left + 20 + "px";
+    coin.style.top = scoreRect.top + "px";
+    coin.style.transform = "scale(0.5) rotateY(720deg)";
+    coin.style.opacity = "0";
+
+    // Update score
     setTimeout(() => {
-        coin.classList.remove('spinning');
-        coin.style.left = scoreRect.left + 20 + 'px';
-        coin.style.top = scoreRect.top + 'px';
-        coin.style.transform = 'scale(0.5) rotateY(720deg)';
-        coin.style.opacity = '0';
-        
-        // Update score
-        setTimeout(() => {
-            score++;
-            document.querySelector('.score-value').textContent = score;
-            coin.style.display = 'none';
-            coin.style.transform = 'scale(1) rotateY(0deg)';
-        }, 500);
-    }, 600); // Spin for 600ms before flying
+      score++;
+      document.querySelector(".score-value").textContent = score;
+      coin.style.display = "none";
+      coin.style.transform = "scale(1) rotateY(0deg)";
+    }, 500);
+  }, 600);
 }
 
 // Add click event to the jump letter
-const jumpLetter = document.querySelector('.jump-letter');
-jumpLetter.addEventListener('click', () => {
+const jumpLetter = document.querySelector(".jump-letter");
+if (jumpLetter) {
+  jumpLetter.addEventListener("click", () => {
+    if (!coinClickEnabled) return;
+
     // Add jumping class
-    jumpLetter.classList.add('jumping');
-    
+    jumpLetter.classList.add("jumping");
+
     // Animate coin
     animateCoin();
-    
+
     // Remove jumping class after animation completes
     setTimeout(() => {
-        jumpLetter.classList.remove('jumping');
+      jumpLetter.classList.remove("jumping");
     }, 400);
+  });
+}
+
+// ===== Carousel and Scroll Handling =====
+const carousel = document.getElementById("carousel");
+const mainTitle = document.getElementById("main-title");
+const navOptions = document.getElementById("nav-options");
+const sections = document.querySelectorAll(".carousel-section");
+const navItems = document.querySelectorAll(".nav-item");
+
+// Convert vertical scroll to horizontal with better responsiveness
+carousel.addEventListener("wheel", (e) => {
+  const scrollAmount = e.deltaY;
+  e.preventDefault(); 
+  
+  carousel.scrollBy({
+    left: scrollAmount,
+    behavior: 'smooth'
+  });
 });
 
-// Background Animation - Swirling Dotted Lines
-const canvas = document.getElementById('background-canvas');
-const ctx = canvas.getContext('2d');
+// Handle scroll events for title transition and nav positioning
+carousel.addEventListener("scroll", () => {
+  const scrollLeft = carousel.scrollLeft;
+  const sectionWidth = window.innerWidth;
 
-let width, height;
-let particles = [];
-const particleCount = 100;
-const connectionDistance = 100;
-const flowScale = 0.005;
-const speed = 0.5;
+  // Calculate scroll progress (0 to 1) for the first section
+  const scrollProgress = Math.min(scrollLeft / (sectionWidth * 0.3), 1);
 
-// Resize canvas
-function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+  // Title minimization and nav positioning
+  if (scrollProgress > 0.1) {
+    mainTitle.classList.add("minimized");
+    navOptions.classList.add("top-center");
+    coinClickEnabled = false;
+  } else {
+    mainTitle.classList.remove("minimized");
+    navOptions.classList.remove("top-center");
+    coinClickEnabled = true;
+  }
+
+  // Detect active section
+  const currentSectionIndex = Math.round(scrollLeft / sectionWidth);
+
+  // Update active states
+  sections.forEach((section, index) => {
+    if (index === currentSectionIndex) {
+      section.classList.add("active");
+    } else {
+      section.classList.remove("active");
+    }
+  });
+
+  // Update nav item active state
+  navItems.forEach((item, index) => {
+    if (index === currentSectionIndex) {
+      item.classList.add("active");
+    } else {
+      item.classList.remove("active");
+    }
+  });
+});
+
+// Navigation click handlers
+navItems.forEach((item) => {
+  item.addEventListener("click", (e) => {
+    e.preventDefault();
+    const targetId = item.getAttribute("data-section");
+    const targetSection = document.getElementById(targetId);
+
+    if (targetSection) {
+      targetSection.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
+// Initialize first section as active
+if (sections.length > 0) {
+  sections[0].classList.add("active");
 }
 
-window.addEventListener('resize', resize);
-resize();
+// ===== Keyboard Navigation =====
+document.addEventListener("keydown", (e) => {
+  const sectionWidth = window.innerWidth;
 
-// Particle class
-class Particle {
-    constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = 0;
-        this.vy = 0;
-        this.size = Math.random() * 2 + 1;
-        this.history = [];
-        this.maxLength = 50; // Length of the dotted trail
-        this.timer = Math.random() * 100;
-    }
+  if (e.key === "ArrowRight") {
+    carousel.scrollBy({ left: sectionWidth, behavior: "smooth" });
+  } else if (e.key === "ArrowLeft") {
+    carousel.scrollBy({ left: -sectionWidth, behavior: "smooth" });
+  }
+});
 
-    update() {
-        this.timer++;
-        
-        // Simple flow field using sine/cosine based on position
-        const angle = (Math.cos(this.x * flowScale) + Math.sin(this.y * flowScale)) * Math.PI * 2;
-        
-        // Add some swirling motion
-        this.vx += Math.cos(angle) * 0.8;
-        this.vy += Math.sin(angle) * 0.1;
-        
-        // Limit speed
-        const vel = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-        if (vel > speed) {
-            this.vx = (this.vx / vel) * speed;
-            this.vy = (this.vy / vel) * speed;
-        }
-        
-        this.x += this.vx;
-        this.y += this.vy;
+// ===== Touch/Trackpad Support =====
+let startX = 0;
+let scrollLeftStart = 0;
+let isDragging = false;
 
-        // Wrap around screen
-        if (this.x < 0) this.x = width;
-        if (this.x > width) this.x = 0;
-        if (this.y < 0) this.y = height;
-        if (this.y > height) this.y = 0;
+carousel.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  startX = e.pageX - carousel.offsetLeft;
+  scrollLeftStart = carousel.scrollLeft;
+  carousel.style.cursor = "grabbing";
+});
 
-        // Store history for trail
-        this.history.push({x: this.x, y: this.y});
-        if (this.history.length > this.maxLength) {
-            this.history.shift();
-        }
-    }
+carousel.addEventListener("mouseleave", () => {
+  isDragging = false;
+  carousel.style.cursor = "default";
+});
 
-    draw() {
-        // Draw the head
-        ctx.fillStyle = '#2a2520'; // Dark beige color
-        
-        // Draw dotted trail
-        for (let i = 0; i < this.history.length; i++) {
-            if (i % 3 === 0) { // Draw every 3rd point to make it dotted
-                const point = this.history[i];
-                const opacity = i / this.history.length; // Fade out tail
-                ctx.globalAlpha = opacity * 0.5;
-                ctx.beginPath();
-                ctx.arc(point.x, point.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-        ctx.globalAlpha = 1;
-    }
-}
+carousel.addEventListener("mouseup", () => {
+  isDragging = false;
+  carousel.style.cursor = "default";
 
-// Initialize particles
-for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-}
+  // Snap to nearest section
+  const sectionWidth = window.innerWidth;
+  const nearestSection = Math.round(carousel.scrollLeft / sectionWidth);
+  carousel.scrollTo({
+    left: nearestSection * sectionWidth,
+    behavior: "smooth",
+  });
+});
 
-// Animation loop
-function animate() {
-    ctx.clearRect(0, 0, width, height);
+carousel.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+  e.preventDefault();
+  const x = e.pageX - carousel.offsetLeft;
+  const walk = (x - startX) * 1.5;
+  carousel.scrollLeft = scrollLeftStart - walk;
+});
+
+// Improved snap behavior - only snap after scrolling has truly stopped
+let scrollTimeout;
+let lastScrollLeft = 0;
+let scrollVelocity = 0;
+
+carousel.addEventListener("scroll", () => {
+  // Calculate scroll velocity
+  scrollVelocity = Math.abs(carousel.scrollLeft - lastScrollLeft);
+  lastScrollLeft = carousel.scrollLeft;
+  
+  clearTimeout(scrollTimeout);
+  
+  // Wait longer before snapping, and only if velocity is very low
+  scrollTimeout = setTimeout(() => {
+    const sectionWidth = window.innerWidth;
+    const currentScroll = carousel.scrollLeft;
+    const nearestSection = Math.round(currentScroll / sectionWidth);
+    const targetScroll = nearestSection * sectionWidth;
     
-    particles.forEach(particle => {
-        particle.update();
-        particle.draw();
-    });
-    
-    requestAnimationFrame(animate);
-}
-
-animate();
+    // Only snap if we're not already perfectly aligned
+    if (Math.abs(currentScroll - targetScroll) > 5) {
+      carousel.scrollTo({
+        left: targetScroll,
+        behavior: "smooth",
+      });
+    }
+  }, 300); // Longer delay to allow natural scrolling to complete
+});

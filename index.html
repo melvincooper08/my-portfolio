@@ -11,48 +11,139 @@
 </head>
 
 <body>
-    <div class="menu-container">
-        <h1 class="menu-title">
-            <span>H</span><span>E</span><span>L</span><span>L</span><span class="jump-letter">O</span><span>,</span>
-            <span>P</span><span>L</span><span>A</span><span>Y</span><span>E</span><span>R</span>
-        </h1>
-        <br>
-        <!-- <p class="menu-subtitle">SELECT AN OPTION</p> -->
+    <!-- Title (animates to top-left on scroll) -->
+    <h1 class="menu-title" id="main-title">
+        <span>H</span><span>E</span><span>L</span><span>L</span><span class="jump-letter">O</span><span>,</span>
+        <span>P</span><span>L</span><span>A</span><span>Y</span><span>E</span><span>R</span>
+    </h1>
 
-        <nav class="menu-options">
-            <a href="main.html" class="menu-item" id="about-me">
-                <!-- <span class="menu-number">01</span> -->
-                <span class="menu-text">ABOUT ME</span>
-                <span class="menu-arrow">→</span>
-            </a>
+    <!-- Score Counter -->
+    <div class="score-counter">
+        <img src="assets/images/mario_coin.png" alt="coin" class="coin-icon">
+        <span class="score-value">0</span>
+    </div>
 
-            <a href="main.html#projects" class="menu-item" id="projects">
-                <!-- <span class="menu-number">02</span> -->
-                <span class="menu-text">PROJECTS</span>
-                <span class="menu-arrow">→</span>
-            </a>
+    <!-- Coin Element (hidden by default) -->
+    <div class="coin" id="coin">
+        <img src="assets/images/mario_coin.png" alt="coin" style="width: 100%; height: 100%;">
+    </div>
 
-            <a href="#socials" class="menu-item" id="socials">
-                <!-- <span class="menu-number">03</span> -->
-                <span class="menu-text">SOCIALS</span>
-                <span class="menu-arrow">→</span>
-            </a>
-        </nav>
+    <!-- Navigation (positioned independently) -->
+    <nav class="nav-options" id="nav-options">
+        <a href="#home" class="nav-item active" data-section="home">HOME</a>
+        <a href="#about" class="nav-item" data-section="about">ABOUT ME</a>
+        <a href="#projects" class="nav-item" data-section="projects">PROJECTS</a>
+        <a href="#socials" class="nav-item" data-section="socials">SOCIALS</a>
+    </nav>
 
-        <div class="menu-footer">
-            <p>Thanks.</p>
-        </div>
+    <!-- Horizontal Carousel Container -->
+    <div class="carousel-container" id="carousel">
+        <!-- Home Section -->
+        <section class="carousel-section" id="home">
+            <div class="section-inner home-section">
+                <div class="menu-footer">
+                    <p>Thanks.</p>
+                </div>
+            </div>
+        </section>
 
-        <!-- Score Counter -->
-        <div class="score-counter">
-            <img src="assets/images/mario_coin.png" alt="coin" class="coin-icon">
-            <span class="score-value">0</span>
-        </div>
+        <!-- About Me Section -->
+        <section class="carousel-section" id="about">
+            <div class="section-inner">
+                <div class="section-content">
+                    <h2 class="section-title">ABOUT ME</h2>
+                    <div class="content-box">
+                        <p>
+                            Hey there! I'm Melvin Cooper, a passionate developer and creator who loves building amazing digital
+                            experiences. With a keen eye for design and a love for clean code, I bring ideas to life through innovative
+                            solutions.
+                        </p>
+                        <p>
+                            My journey in tech has been driven by curiosity and a constant desire to learn. I specialize in creating
+                            beautiful, functional applications that make a difference. Whether it's web development, design, or
+                            problem-solving, I'm always up for a challenge.
+                        </p>
+                        <p>
+                            When I'm not coding, you can find me exploring new technologies, gaming, or working on creative projects
+                            that push the boundaries of what's possible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <!-- Coin Element (hidden by default) -->
-        <div class="coin" id="coin">
-            <img src="assets/images/mario_coin.png" alt="coin" style="width: 100%; height: 100%;">
-        </div>
+        <!-- Projects Section -->
+        <section class="carousel-section" id="projects">
+            <div class="section-inner">
+                <div class="section-content">
+                    <h2 class="section-title">MY PROJECTS</h2>
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <h3>Project Alpha</h3>
+                            <p>A cutting-edge web application built with modern technologies. Features include real-time
+                                updates, responsive design, and seamless user experience.</p>
+                        </div>
+
+                        <div class="project-card">
+                            <h3>Project Beta</h3>
+                            <p>An innovative solution for creative professionals. Combines powerful functionality with
+                                an intuitive interface for maximum productivity.</p>
+                        </div>
+
+                        <div class="project-card">
+                            <h3>Project Gamma</h3>
+                            <p>A gaming-inspired portfolio showcasing unique design patterns and interactive elements
+                                that engage users and tell a story.</p>
+                        </div>
+
+                        <div class="project-card">
+                            <h3>Project Delta</h3>
+                            <p>Full-stack application with advanced features including authentication, database
+                                integration, and cloud deployment for scalability.</p>
+                        </div>
+
+                        <div class="project-card">
+                            <h3>Project Epsilon</h3>
+                            <p>Mobile-first responsive design that adapts beautifully to any screen size. Built with
+                                performance and accessibility in mind.</p>
+                        </div>
+
+                        <div class="project-card">
+                            <h3>Project Zeta</h3>
+                            <p>Experimental project exploring new frameworks and design patterns. A playground for
+                                innovation and creative problem-solving.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Socials Section -->
+        <section class="carousel-section" id="socials">
+            <div class="section-inner">
+                <div class="section-content">
+                    <h2 class="section-title">LET'S CONNECT</h2>
+                    <div class="socials-grid">
+                        <a href="https://github.com" target="_blank" class="social-card">
+                            <span class="social-icon">⌨</span>
+                            <span class="social-name">GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="social-card">
+                            <span class="social-icon">💼</span>
+                            <span class="social-name">LinkedIn</span>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-card">
+                            <span class="social-icon">🐦</span>
+                            <span class="social-name">Twitter</span>
+                        </a>
+                        <a href="mailto:hello@example.com" class="social-card">
+                            <span class="social-icon">✉</span>
+                            <span class="social-name">Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
     <script src="js/index.js"></script>
